@@ -48,6 +48,9 @@ print(1, hashing(data1))                                                        
 print(2, hashing(data2))                                                        # output ist identisch
 
 
+def BEISPIEL(name):                                                             # helper für konsolen trenner
+    print(f"{name}", "-"*120)                                                   # print: beispiel id und trennlinie
+
 ################################################################################
 BEISPIEL("HASH CHAIN") # Änderung eines Inputs, wirkt auf alle Folgehashes
 ################################################################################
