@@ -97,7 +97,7 @@ Effiziente Datenstrukturen (z.B. Hash-Tables)
 → Hash-Maps/Dictionaries: Blitzschnelles Auffinden von Daten in Tabellen
 → Deduplizierung: Identifizierung identischer Datenmengen ohne Vollvergleich
 ─────────────────────────────────────────────────────────────────────────────────────────────
-Digitale Signaturen (z.B. Identifikatoren in Github-Repositories)
+Digitale Signaturen (z.B. signierte Commits in Github-Repositories)
 → Nachweis der Urheberschaft und Unversehrtheit von Dokumenten/Software
 ```
 

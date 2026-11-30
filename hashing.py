@@ -52,10 +52,10 @@ def BEISPIEL(name):                                                             
     print(f"{name}", "-"*120)                                                   # print: beispiel id und trennlinie
 
 ################################################################################
-BEISPIEL("HASH CHAIN") # Änderung eines Inputs, wirkt auf alle Folgehashes
+BEISPIEL("HASH CHAIN") # Änderung eines Inputs wirkt auf alle Folgehashes
 ################################################################################
-# Jeweils vorherigen Hash mit dem jeweils aktuellem Item verbinden (hier:concat)
-# Dann konkatentierte Daten wieder hashen, und so für alle Items weiterführen.
+# Jeweils vorherigen Hash mit dem jeweils aktuellen Item verbinden (hier:concat)
+# Dann konkatenierte Daten wieder hashen, und so für alle Items weiterführen.
 #-------------------------------------------------------------------------------
 # index:       0         1         2          3          4          5        ...
 # prinzip:   sha(0)  sha(h0+1)  sha(h1+2)  sha(h2+3)  sha(h3+4)  sha(h4+5)   ...
@@ -65,10 +65,10 @@ BEISPIEL("HASH CHAIN") # Änderung eines Inputs, wirkt auf alle Folgehashes
 test1 = ["Data A", "Data B", "Data C", "Data D", "Data E", "Data F"]            # liste aus testdaten
 test2 = ["Data A", "Data B", "data C", "Data D", "Data E", "Data F"]            # dito: aber etwas anders bei index 2
 
-chain1, chain2 = [""], [""]                                                     # hashlisten mit leerer intial string
+chain1, chain2 = [""], [""]                                                     # hashlisten mit leerer initial string
 
 def chain_hash(chain: list, data: list):                                        # funktion für rehashing
-    for i in range(len(data)):                                                  # loop über testdaten indizies
+    for i in range(len(data)):                                                  # loop über testdaten indizes
         hash = hashing(chain[-1] + data[i])                                     # hash aus concat: previous + current
         chain.append(hash)                                                      # hash zu hashliste hinzufügen
         if not chain[0]: chain.pop(0)                                           # leere initial string entfernen
@@ -76,14 +76,14 @@ def chain_hash(chain: list, data: list):                                        
 chain_hash(chain1, test1)                                                       # hash-chaining: testdaten1
 chain_hash(chain2, test2)                                                       # hash-chaining: testdaten2
 
-for i in range(len(chain1)):                                                    # loop über hash indizies
+for i in range(len(chain1)):                                                    # loop über hash indizes
     print(i, chain1[i], chain2[i], chain1[i] == chain2[i])                      # ergebnisse vergleichend printen
 
 
 ################################################################################
 BEISPIEL("HASH TREE ") # Änderung eines Inputs wirkt auf alle Folgehashes
 ################################################################################
-# Datensatz paarweite konkatenieren und Ergebnisse hashen
+# Datensatz paarweise konkatenieren und Ergebnisse hashen
 # Dann Hash-Ergebnisse paarweise hashen, und deren Hash-Ergebnisse hashen
 # Diesen Hashprozess solange fortführen bis nur noch ein Hash übrig ist
 # Hinweis: Bei ungerader Anzahl wird einzelner Wert verbunden und gehasht
@@ -100,11 +100,11 @@ def build_tree(test):                                                           
     while len(tree[-1]) > 1:                                                    # solange loopen bis nur ein hash übrig
         hashes = []                                                             # liste, um hashes für aktuelle hierarchietiefe zu sammeln
         for i in range(0, len(tree[-1]), 2):                                    # loop mit schrittweite 2: für paarweises hashing
-            try: hash = hashing(tree[-1][i] + tree[-1][i+1])                    # hash aus aktuellem und und nächstem item bilden
+            try: hash = hashing(tree[-1][i] + tree[-1][i+1])                    # hash aus aktuellem und nächstem item bilden
             except: hash = hashing(tree[-1][i] + tree[-1][i])                   # falls ungerade itemanzahl: self-hash des letzten items
             snippet = hash[:4]+".."+hash[-4:]                                   # hash snippet um platz in konsole zu sparen
             hashes.append(snippet)                                              # hash aus aktuellem paar zu aktueller hierarchietiefe fügen
-        tree.append(hashes)                                                     # ferige hashliste aktueller hierarchietiefe zu tree fügen
+        tree.append(hashes)                                                     # fertige hashliste aktueller hierarchietiefe zu tree fügen
         print(len(tree)-1, tree[-1])                                            # hashes aus aktueller hierarchietiefe printen 
     return tree                                                                 # fertigen tree returnen
 
@@ -143,7 +143,7 @@ _plot(tree2)
 # Hashroot ist auch hier bei Änderung nur eines Datenpunktes völlig anders
 # Tree könnte schneller berechnet werden (Performanz)
 # da innerhalb einer Hierarchiestufe jeweils parallelisiert werden kann
-# Binaries hashes ist viel schneller (strings sind langsam)
+# Binaries hashen ist viel schneller (strings sind langsam)
 #-------------------------------------------------------------------------------
 
 
